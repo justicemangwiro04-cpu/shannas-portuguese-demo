@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Shanna&rsquo;s Portuguese Restaurant &mdash; Lorraine, Port Elizabeth | Since 1995</title>
+<meta name="description" content="Shanna&rsquo;s Portuguese Restaurant &mdash; traditional Portuguese cooking on Circular Drive, Lorraine, run by Shanna and Jorge since 1995. Peri-peri chicken, king prawns, espetada, trinchado. Booking recommended." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --azul:#17557d;          /* azulejo blue          */
+    --azul-deep:#0f3d5c;
+    --ink:#2a2622;           /* warm charcoal         */
+    --paper:#f7f2e9;         /* warm whitewash        */
+    --paper-dim:#ece2cf;
+    --peri:#bb3324;          /* peri-peri red         */
+    --peri-deep:#9c2a1d;
+    --terra:#c9764a;         /* terracotta            */
+    --muted:#7c7263;
+    --line:rgba(42,38,34,.14);
+    --shadow:0 18px 50px -18px rgba(15,61,92,.42);
+    --maxw:1180px;
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Inter",system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3,h4{font-family:"Fraunces","Georgia",serif;font-weight:600;line-height:1.14;color:var(--azul-deep)}
+  h2{font-size:clamp(2.1rem,4.4vw,3.2rem)}
+  h3{font-size:1.35rem}
+  p{color:var(--ink)}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  section{padding:clamp(4rem,9vw,7.5rem) 0}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 clamp(1.25rem,4vw,2.5rem)}
+  .eyebrow{font-size:.74rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--peri-deep);margin-bottom:1rem;display:block}
+  .lead{font-size:1.12rem;color:var(--muted);max-width:60ch}
+  .btn{display:inline-flex;align-items:center;gap:.55rem;font-weight:600;font-size:.92rem;letter-spacing:.02em;padding:.95rem 1.9rem;border-radius:999px;border:1.5px solid transparent;cursor:pointer;transition:transform .25s ease,background .25s ease,color .25s ease,border-color .25s ease}
+  .btn-solid{background:var(--peri);color:var(--paper)}
+  .btn-solid:hover{background:var(--peri-deep);transform:translateY(-2px)}
+  .btn-ghost{border-color:currentColor;color:var(--azul-deep)}
+  .btn-ghost:hover{background:var(--azul-deep);color:var(--paper);transform:translateY(-2px)}
+  .btn-ghost.on-dark{color:var(--paper)}
+  .btn-ghost.on-dark:hover{background:var(--paper);color:var(--azul-deep)}
+
+  /* azulejo tile strip */
+  .azulejo{height:14px;width:100%;
+    background:
+      repeating-linear-gradient(45deg,var(--azul) 0 8px,transparent 8px 16px),
+      repeating-linear-gradient(-45deg,var(--azul) 0 8px,var(--paper) 8px 16px);
+    background-size:16px 16px;opacity:.9}
+
+  header.nav{position:fixed;inset:0 0 auto 0;z-index:60;display:flex;align-items:center;justify-content:space-between;padding:1.1rem clamp(1.25rem,4vw,2.5rem);transition:background .3s ease,box-shadow .3s ease,padding .3s ease}
+  header.nav.scrolled{background:rgba(247,242,233,.94);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line);padding-top:.75rem;padding-bottom:.75rem}
+  .brand{display:flex;align-items:center;gap:.7rem;font-family:"Fraunces",serif;font-size:1.2rem;font-weight:600;color:var(--azul-deep);letter-spacing:.01em}
+  .brand .mark{width:38px;height:38px;border-radius:8px;background:var(--peri);color:var(--paper);display:grid;place-items:center;font-size:1rem;font-weight:600;flex:none;font-family:"Fraunces",serif}
+  header.nav:not(.scrolled) .brand{color:var(--paper);text-shadow:0 2px 12px rgba(0,0,0,.4)}
+  nav.links{display:flex;align-items:center;gap:2.1rem}
+  nav.links a{font-size:.9rem;font-weight:500;color:var(--azul-deep);position:relative;padding:.2rem 0}
+  header.nav:not(.scrolled) nav.links a{color:var(--paper);text-shadow:0 2px 12px rgba(0,0,0,.45)}
+  nav.links a:not(.btn)::after{content:"";position:absolute;left:0;bottom:-2px;width:0;height:1.5px;background:var(--peri);transition:width .28s ease}
+  nav.links a:not(.btn):hover::after,nav.links a.active::after{width:100%}
+  .burger{display:none;flex-direction:column;gap:5px;background:none;border:0;cursor:pointer;padding:.4rem}
+  .burger span{width:26px;height:2px;background:var(--paper);transition:.3s}
+  header.nav.scrolled .burger span{background:var(--azul-deep)}
+
+  .hero{min-height:100svh;display:flex;align-items:center;position:relative;color:var(--paper);
+    background:linear-gradient(180deg,rgba(15,32,44,.5) 0%,rgba(15,32,44,.32) 40%,rgba(15,32,44,.85) 100%),radial-gradient(120% 90% at 25% 15%,#1a4a63 0%,#12222c 70%),#12222c;
+    background-size:cover;background-position:center}
+  .hero::after{content:"";position:absolute;inset:0;background-image:url("https://images.unsplash.com/photo-1432139555190-58524dae6a55?auto=format&fit=crop&w=1900&q=80");background-size:cover;background-position:center;mix-blend-mode:overlay;opacity:.8;z-index:0}
+  .hero .wrap{position:relative;z-index:1}
+  .hero h1{color:var(--paper);font-size:clamp(2.7rem,7vw,5rem);font-weight:600;max-width:17ch;text-shadow:0 4px 30px rgba(0,0,0,.4)}
+  .hero .kicker{font-style:italic;font-family:"Fraunces",serif;font-size:clamp(1.1rem,2.4vw,1.5rem);color:var(--terra);margin-bottom:1.2rem;letter-spacing:.01em}
+  .hero p.sub{margin:1.5rem 0 2.4rem;font-size:1.1rem;color:rgba(247,242,233,.88);max-width:46ch}
+  .hero-cta{display:flex;gap:1rem;flex-wrap:wrap}
+  .scroll-hint{position:absolute;left:50%;bottom:2rem;transform:translateX(-50%);z-index:1;font-size:.7rem;letter-spacing:.25em;text-transform:uppercase;color:rgba(247,242,233,.7);display:flex;flex-direction:column;align-items:center;gap:.5rem}
+  .scroll-hint::after{content:"";width:1px;height:38px;background:linear-gradient(var(--peri),transparent);animation:pulse 2s infinite}
+  @keyframes pulse{0%,100%{opacity:.3}50%{opacity:1}}
+
+  .story{background:var(--paper)}
+  .story-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(2.5rem,6vw,5rem);align-items:center}
+  .story-figure{position:relative}
+  .story-figure img{border-radius:6px;box-shadow:var(--shadow);aspect-ratio:4/5;object-fit:cover;width:100%;background:var(--azul-deep)}
+  .story-figure .badge{position:absolute;bottom:-28px;left:-28px;background:var(--peri);color:var(--paper);padding:1.3rem 1.6rem;border-radius:6px;text-align:center;box-shadow:var(--shadow)}
+  .story-figure .badge b{font-family:"Fraunces",serif;font-size:2rem;display:block;line-height:1}
+  .story-figure .badge span{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;opacity:.9}
+  .ruleline{width:54px;height:3px;background:var(--peri);margin:1.5rem 0}
+  .story blockquote{font-family:"Fraunces",serif;font-style:italic;font-size:1.4rem;color:var(--azul-deep);margin:2rem 0 0;padding-left:1.4rem;border-left:3px solid var(--peri)}
+
+  .signature{background:var(--azul-deep);color:var(--paper)}
+  .signature h2{color:var(--paper)}
+  .signature .eyebrow{color:var(--terra)}
+  .sig-head{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;flex-wrap:wrap;margin-bottom:3rem}
+  .sig-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem}
+  .dish{background:rgba(247,242,233,.06);border:1px solid rgba(247,242,233,.12);border-radius:6px;overflow:hidden;display:flex;flex-direction:column;transition:transform .3s ease,border-color .3s ease}
+  .dish:hover{transform:translateY(-6px);border-color:var(--peri)}
+  .dish .ph{aspect-ratio:1/1;background:linear-gradient(135deg,#1a4a63,#12222c);position:relative;overflow:hidden}
+  .dish .ph img{width:100%;height:100%;object-fit:cover}
+  .dish .body{padding:1.4rem 1.35rem 1.6rem}
+  .dish h3{color:var(--paper);font-size:1.15rem;margin-bottom:.5rem}
+  .dish p{font-size:.9rem;color:rgba(247,242,233,.66)}
+  .tagline-sm{margin-top:.9rem;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--terra)}
+
+  .menu{background:var(--paper)}
+  .menu-note{font-size:.85rem;color:var(--muted);margin-top:.6rem}
+  .tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin:2.5rem 0 3rem;border-bottom:1px solid var(--line);padding-bottom:1.2rem}
+  .tab{font-size:.85rem;font-weight:600;letter-spacing:.03em;padding:.55rem 1.15rem;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;transition:.22s}
+  .tab:hover{color:var(--azul-deep);border-color:var(--azul-deep)}
+  .tab.active{background:var(--peri);border-color:var(--peri);color:var(--paper)}
+  .menu-panel{display:none;animation:fade .4s ease}
+  .menu-panel.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .menu-list{display:grid;grid-template-columns:1fr 1fr;gap:.4rem 3.5rem}
+  .m-item{display:flex;gap:1rem;align-items:baseline;padding:.95rem 0;border-bottom:1px dashed var(--line)}
+  .m-item .m-main{flex:1}
+  .m-item h4{font-family:"Inter",sans-serif;font-size:.98rem;font-weight:600;color:var(--azul-deep);display:inline}
+  .m-item .tag{font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--peri-deep);border:1px solid var(--peri-deep);border-radius:3px;padding:.05rem .3rem;margin-left:.5rem;vertical-align:middle}
+  .m-item .tag.veg{color:#4b7d2f;border-color:#4b7d2f}
+  .m-item p{font-size:.82rem;color:var(--muted);margin-top:.15rem}
+  .m-item .price{font-family:"Fraunces",serif;font-size:1.12rem;color:var(--peri-deep);font-weight:600;white-space:nowrap}
+
+  .gallery{background:var(--ink)}
+  .gallery h2{color:var(--paper)}
+  .g-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;gap:12px;margin-top:2.5rem}
+  .g-grid figure{overflow:hidden;border-radius:4px;background:#12222c}
+  .g-grid img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+  .g-grid figure:hover img{transform:scale(1.08)}
+  .g-grid .tall{grid-row:span 2}
+  .g-grid .wide{grid-column:span 2}
+
+  .reserve{background:var(--paper)}
+  .reserve-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2.5rem,6vw,5rem)}
+  form.book{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem;margin-top:2rem}
+  form.book .full{grid-column:1/-1}
+  form.book label{font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:.4rem}
+  form.book input,form.book select,form.book textarea{width:100%;padding:.8rem .9rem;border:1px solid var(--line);border-radius:4px;background:#fff;font-family:inherit;font-size:.92rem;color:var(--ink);transition:border-color .2s}
+  form.book input:focus,form.book select:focus,form.book textarea:focus{outline:none;border-color:var(--peri)}
+  form.book textarea{resize:vertical;min-height:90px}
+  .book-msg{grid-column:1/-1;background:#e9f0e4;border:1px solid #cde0c0;color:#3c5c28;padding:.9rem 1rem;border-radius:4px;font-size:.9rem;display:none}
+  .book-msg.show{display:block}
+  .hours-card{background:var(--azul-deep);color:var(--paper);border-radius:6px;padding:2rem;box-shadow:var(--shadow)}
+  .hours-card h3{color:var(--paper);margin-bottom:1.2rem}
+  .hrow{display:flex;justify-content:space-between;padding:.6rem 0;border-bottom:1px solid rgba(247,242,233,.14);font-size:.92rem}
+  .hrow.closed{color:var(--terra)}
+  .contact-line{display:flex;gap:.7rem;align-items:center;margin-top:.9rem;font-size:.92rem;color:rgba(247,242,233,.86)}
+  .map-frame{margin-top:1.5rem;border-radius:6px;overflow:hidden;border:1px solid rgba(247,242,233,.14)}
+  .map-frame iframe{width:100%;height:220px;border:0;display:block;filter:grayscale(.2) contrast(1.05)}
+
+  footer.site{background:var(--ink);color:rgba(247,242,233,.72);padding:4rem 0 2.5rem}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2.5rem;margin-bottom:3rem}
+  footer.site h4{font-family:"Fraunces",serif;color:var(--paper);margin-bottom:1rem;font-size:1.15rem}
+  footer.site a:hover{color:var(--peri)}
+  .foot-brand{display:flex;align-items:center;gap:.7rem;margin-bottom:1rem}
+  .foot-brand .mark{width:40px;height:40px;border-radius:8px;background:var(--peri);color:var(--paper);display:grid;place-items:center;font-weight:600;font-family:"Fraunces",serif}
+  .foot-brand span{font-family:"Fraunces",serif;font-size:1.25rem;color:var(--paper)}
+  .foot-list{display:flex;flex-direction:column;gap:.55rem;font-size:.9rem}
+  .foot-bottom{border-top:1px solid rgba(247,242,233,.14);padding-top:1.8rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.8rem;color:rgba(247,242,233,.45)}
+
+  @media(max-width:960px){
+    nav.links{position:fixed;inset:0 0 0 auto;width:min(78vw,320px);background:var(--paper);flex-direction:column;align-items:flex-start;justify-content:center;gap:1.6rem;padding:3rem 2.2rem;transform:translateX(100%);transition:transform .35s ease;box-shadow:var(--shadow)}
+    nav.links.open{transform:none}
+    nav.links a,header.nav:not(.scrolled) nav.links a{color:var(--azul-deep);text-shadow:none;font-size:1.05rem}
+    .burger{display:flex}
+    .story-grid,.reserve-grid{grid-template-columns:1fr}
+    .story-figure{max-width:420px;margin:0 auto}
+    .sig-grid{grid-template-columns:repeat(2,1fr)}
+    .menu-list{grid-template-columns:1fr;gap:0}
+    .g-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:180px}
+    .foot-grid{grid-template-columns:1fr;gap:2rem}
+    form.book{grid-template-columns:1fr}
+  }
+  @media(max-width:520px){
+    .sig-grid{grid-template-columns:1fr}
+    .hero .hero-cta{width:100%}
+    .hero .hero-cta .btn{flex:1;justify-content:center}
+  }
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <a href="#top" class="brand"><span class="mark">S</span> Shanna&rsquo;s Portuguese</a>
+  <nav class="links" id="links">
+    <a href="#story">Our Story</a>
+    <a href="#signature">Signatures</a>
+    <a href="#menu">Menu</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#visit">Visit</a>
+    <a href="#reserve" class="btn btn-solid">Book a Table</a>
+  </nav>
+  <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <span class="kicker">Traditional Portuguese &middot; Circular Drive, Lorraine</span>
+    <h1>Peri-peri the way Jorge&rsquo;s made it since 1995.</h1>
+    <p class="sub">A warm, old-world Portuguese kitchen in Lorraine &mdash; flame-grilled chicken, king prawns, espetada and trinchado, run by Shanna and Jorge, who are always in the room.</p>
+    <div class="hero-cta">
+      <a href="#reserve" class="btn btn-solid">Book a Table</a>
+      <a href="#menu" class="btn btn-ghost on-dark">See the Menu</a>
+    </div>
+  </div>
+  <div class="scroll-hint">Scroll</div>
+</section>
+<div class="azulejo"></div>
+
+<section class="story" id="story">
+  <div class="wrap story-grid">
+    <div class="story-figure">
+      <img src="https://images.unsplash.com/photo-1466978913421-dad2ebd01d17?auto=format&fit=crop&w=900&q=80" alt="Warm restaurant table" onerror="this.style.display='none'" />
+      <div class="badge"><b>1995</b><span>Shanna &amp; Jorge</span></div>
+    </div>
+    <div>
+      <span class="eyebrow">Our Story</span>
+      <h2>Thirty years, same family, same fire.</h2>
+      <div class="ruleline"></div>
+      <p>Shanna and Jorge opened Shanna&rsquo;s in central Port Elizabeth in 1995. Four years later they moved it to Circular Drive in Lorraine, where it&rsquo;s been ever since &mdash; a lovely old-world room where the owners still greet the tables themselves.</p>
+      <p style="margin-top:1rem">Traditional Portuguese cooking with the freshest local ingredients: peri-peri chicken, prawns, espetada, calamari, ribs and steaks &mdash; plus a full menu for vegetarians and vegans.</p>
+      <blockquote>&ldquo;Best Portuguese restaurant in PE &mdash; we&rsquo;ve been coming for twenty years.&rdquo;</blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="signature" id="signature">
+  <div class="wrap">
+    <div class="sig-head">
+      <div>
+        <span class="eyebrow">From the Grill</span>
+        <h2>What the regulars order</h2>
+      </div>
+      <p class="lead" style="color:rgba(247,242,233,.64)">Flame, garlic, peri-peri and time &mdash; the plates people have driven to Lorraine for since the nineties.</p>
+    </div>
+    <div class="sig-grid">
+      <article class="dish">
+        <div class="ph"><img src="https://images.unsplash.com/photo-1598103442097-8b74394b95c6?auto=format&fit=crop&w=600&q=80" alt="" onerror="this.parentNode.style.display='block'" /></div>
+        <div class="body"><h3>Peri-Peri Chicken</h3><p>Flame-grilled and basted, mild to extra-hot. The dish the place is named for.</p><div class="tagline-sm">House classic</div></div>
+      </article>
+      <article class="dish">
+        <div class="ph"><img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=600&q=80" alt="" onerror="this.parentNode.style.display='block'" /></div>
+        <div class="body"><h3>Grilled King Prawns</h3><p>Butterflied, garlic-lemon butter or peri-peri, with Portuguese rice.</p><div class="tagline-sm">From the sea</div></div>
+      </article>
+      <article class="dish">
+        <div class="ph"><img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80" alt="" onerror="this.parentNode.style.display='block'" /></div>
+        <div class="body"><h3>Espetada</h3><p>Skewered fillet, hung at the table, garlic butter and bay.</p><div class="tagline-sm">On the skewer</div></div>
+      </article>
+      <article class="dish">
+        <div class="ph"><img src="https://images.unsplash.com/photo-1432139555190-58524dae6a55?auto=format&fit=crop&w=600&q=80" alt="" onerror="this.parentNode.style.display='block'" /></div>
+        <div class="body"><h3>Trinchado</h3><p>Cubed beef in a rich garlic, chilli and red-wine sauce. Order it to start.</p><div class="tagline-sm">To share</div></div>
+      </article>
+    </div>
+  </div>
+</section>
+<div class="azulejo"></div>
+
+<section class="menu" id="menu">
+  <div class="wrap">
+    <span class="eyebrow">The Menu</span>
+    <h2>Portuguese, done properly.</h2>
+    <p class="menu-note">Sample layout &mdash; dishes and prices to be replaced with Shanna&rsquo;s current menu. Prices in South African Rand.</p>
+
+    <div class="tabs" id="tabs">
+      <button class="tab active" data-panel="start">Starters</button>
+      <button class="tab" data-panel="peri">Peri-Peri &amp; Grills</button>
+      <button class="tab" data-panel="espetada">Espetadas</button>
+      <button class="tab" data-panel="sea">From the Sea</button>
+      <button class="tab" data-panel="meat">Meat &amp; Steaks</button>
+      <button class="tab" data-panel="veg">Vegetarian &amp; Vegan</button>
+      <button class="tab" data-panel="sides">Sides</button>
+      <button class="tab" data-panel="dessert">Dessert &amp; Wine</button>
+    </div>
+
+    <div class="menu-panel active" data-panel="start">
+      <div class="menu-list">
+        <div class="m-item"><div class="m-main"><h4>Trinchado</h4><span class="tag">Signature</span><p>Cubed beef, garlic, chilli, red-wine sauce, Portuguese roll.</p></div><span class="price">R98</span></div>
+        <div class="m-item"><div class="m-main"><h4>Chouriço Flambé</h4><p>Portuguese sausage, flamed in brandy at the table.</p></div><span class="price">R88</span></div>
+        <div class="m-item"><div class="m-main"><h4>Prawn Rissóis (4)</h4><p>Crumbed prawn turnovers, lemon.</p></div><span class="price">R78</span></div>
+        <div class="m-item"><div class="m-main"><h4>Grilled Calamari Heads</h4><p>Garlic, lemon butter or peri-peri.</p></div><span class="price">R82</span></div>
+        <div class="m-item"><div class="m-main"><h4>Peri-Peri Livers</h4><p>Chicken livers in a spicy peri sauce.</p></div><span class="price">R68</span></div>
+        <div class="m-item"><div class="m-main"><h4>Bread &amp; Olives</h4><span class="tag veg">Veg</span><p>Warm Portuguese roll, marinated olives, olive oil.</p></div><span class="price">R42</span></div>
+      </div>
+    </div>
+    <div class="menu-panel" data-panel="peri">
+      <div class="menu-list">
+        <div class="m-item"><div class="m-main"><h4>Peri-Peri Chicken (Half)</h4><span class="tag">Signature</span><p>Flame-grilled, basted, mild to extra-hot.</p></div><span class="price">R135</span></div>
+        <div class="m-item"><div class="m-main"><h4>Peri-Peri Chicken (Full)</h4><p>For two, with two sides.</p></div><span class="price">R235</span></div>
+        <div class="m-item"><div class="m-main"><h4>Chicken Espetada</h4><p>Skewered chicken thigh, garlic butter, bay.</p></div><span class="price">R148</span></div>
+        <div class="m-item"><div class="m-main"><h4>Pork Ribs (500g)</h4><p>Sticky basting, flame-grilled.</p></div><span class="price">R185</span></div>
+        <div class="m-item"><div class="m-main"><h4>Prego Roll</h4><p>Garlic-marinated steak, Portuguese roll, chips.</p></div><span class="price">R98</span></div>
+        <div class="m-item"><div class="m-main"><h4>Half Chicken &amp; Prawns</h4><p>Peri-peri chicken with four grilled prawns.</p></div><span class="price">R225</span></div>
+      </div>
+    </div>
+    <div class="menu-panel" data-panel="espetada">
+      <div class="menu-list">
+        <div class="m-item"><div class="m-main"><h4>Beef Fillet Espetada</h4><span class="tag">Signature</span><p>Hung at the table, garlic butter and bay leaf.</p></div><span class="price">R215</span></div>
+        <div class="m-item"><div class="m-main"><h4>Prawn Espetada</h4><p>Eight queen prawns skewered, peri or lemon butter.</p></div><span class="price">R248</span></div>
+        <div class="m-item"><div class="m-main"><h4>Mixed Espetada</h4><p>Fillet, chicken and chouriço on one skewer.</p></div><span class="price">R225</span></div>
+        <div class="m-item"><div class="m-main"><h4>Lamb Espetada</h4><p>Marinated lamb, rosemary, garlic.</p></div><span class="price">R235</span></div>
+        <div class="m-item"><div class="m-main"><h4>Chicken Espetada</h4><p>Thigh fillet, garlic butter.</p></div><span class="price">R168</span></div>
+        <div class="m-item"><div class="m-main"><h4>Vegetable Espetada</h4><span class="tag veg">Veg</span><p>Peppers, mushroom, courgette, halloumi.</p></div><span class="price">R135</span></div>
+      </div>
+    </div>
+    <div class="menu-panel" data-panel="sea">
+      <div class="menu-list">
+        <div class="m-item"><div class="m-main"><h4>Grilled King Prawns (6)</h4><span class="tag">Signature</span><p>Garlic-lemon butter or peri-peri, Portuguese rice.</p></div><span class="price">R265</span></div>
+        <div class="m-item"><div class="m-main"><h4>Grilled Line Fish</h4><p>Catch of the day, lemon butter.</p></div><span class="price">R205</span></div>
+        <div class="m-item"><div class="m-main"><h4>Grilled Calamari Tubes</h4><p>Whole tubes, garlic and lemon.</p></div><span class="price">R168</span></div>
+        <div class="m-item"><div class="m-main"><h4>Seafood Platter for Two</h4><p>Prawns, calamari, line fish, mussels, rice, chips.</p></div><span class="price">R560</span></div>
+        <div class="m-item"><div class="m-main"><h4>Prawn &amp; Calamari Combo</h4><p>Four prawns, grilled calamari, rice.</p></div><span class="price">R245</span></div>
+        <div class="m-item"><div class="m-main"><h4>Mussel Pot</h4><p>White wine, garlic, cream.</p></div><span class="price">R135</span></div>
+      </div>
+    </div>
+    <div class="menu-panel" data-panel="meat">
+      <div class="menu-list">
+        <div class="m-item"><div class="m-main"><h4>Fillet Steak (300g)</h4><p>Grilled to order, choice of sauce.</p></div><span class="price">R235</span></div>
+        <div class="m-item"><div class="m-main"><h4>Rump Steak (300g)</h4><p>Aged, flame-grilled.</p></div><span class="price">R195</span></div>
+        <div class="m-item"><div class="m-main"><h4>T-Bone (500g)</h4><p>On the bone, peri or garlic butter.</p></div><span class="price">R245</span></div>
+        <div class="m-item"><div class="m-main"><h4>Chicken Livers Piri-Piri</h4><p>Main portion, Portuguese roll.</p></div><span class="price">R110</span></div>
+        <div class="m-item"><div class="m-main"><h4>Bife à Portuguesa</h4><p>Pan steak, garlic, wine, fried egg on top.</p></div><span class="price">R198</span></div>
+        <div class="m-item"><div class="m-main"><h4>Pork Espetada</h4><p>Marinated pork neck, bay and garlic.</p></div><span class="price">R178</span></div>
+      </div>
+    </div>
+    <div class="menu-panel" data-panel="veg">
+      <div class="menu-list">
+        <div class="m-item"><div class="m-main"><h4>Vegan Peri-Peri "Chicken"</h4><span class="tag veg">Vegan</span><p>Plant fillets, house peri baste, rice.</p></div><span class="price">R138</span></div>
+        <div class="m-item"><div class="m-main"><h4>Grilled Halloumi Plate</h4><span class="tag veg">Veg</span><p>Halloumi, roast peppers, olives, bread.</p></div><span class="price">R125</span></div>
+        <div class="m-item"><div class="m-main"><h4>Vegetable Espetada</h4><span class="tag veg">Veg</span><p>Peppers, mushroom, courgette, halloumi.</p></div><span class="price">R135</span></div>
+        <div class="m-item"><div class="m-main"><h4>Vegan Trinchado</h4><span class="tag veg">Vegan</span><p>Mushroom and soya in garlic-chilli wine sauce.</p></div><span class="price">R118</span></div>
+        <div class="m-item"><div class="m-main"><h4>Portuguese Salad</h4><span class="tag veg">Veg</span><p>Tomato, onion, olives, oregano, olive oil.</p></div><span class="price">R78</span></div>
+        <div class="m-item"><div class="m-main"><h4>Grilled Vegetable Plate</h4><span class="tag veg">Vegan</span><p>Seasonal veg, garlic and lemon, rice.</p></div><span class="price">R115</span></div>
+      </div>
+    </div>
+    <div class="menu-panel" data-panel="sides">
+      <div class="menu-list">
+        <div class="m-item"><div class="m-main"><h4>Portuguese Rice</h4><span class="tag veg">Veg</span><p>Tomato and onion base.</p></div><span class="price">R42</span></div>
+        <div class="m-item"><div class="m-main"><h4>Hand-Cut Chips</h4><span class="tag veg">Veg</span><p>Skin on, sea salt.</p></div><span class="price">R45</span></div>
+        <div class="m-item"><div class="m-main"><h4>Grilled Corn</h4><span class="tag veg">Veg</span><p>Peri butter.</p></div><span class="price">R38</span></div>
+        <div class="m-item"><div class="m-main"><h4>Garlic Roll</h4><span class="tag veg">Veg</span><p>Portuguese roll, garlic butter.</p></div><span class="price">R32</span></div>
+        <div class="m-item"><div class="m-main"><h4>Creamed Spinach</h4><span class="tag veg">Veg</span><p>Nutmeg, parmesan.</p></div><span class="price">R48</span></div>
+        <div class="m-item"><div class="m-main"><h4>Side Salad</h4><span class="tag veg">Veg</span><p>Leaves, tomato, cucumber, vinaigrette.</p></div><span class="price">R45</span></div>
+      </div>
+    </div>
+    <div class="menu-panel" data-panel="dessert">
+      <div class="menu-list">
+        <div class="m-item"><div class="m-main"><h4>Crème Brûlée Tart</h4><span class="tag veg">Veg</span><p>The one the reviews rave about.</p></div><span class="price">R62</span></div>
+        <div class="m-item"><div class="m-main"><h4>Pastéis de Nata (3)</h4><span class="tag veg">Veg</span><p>Warm Portuguese custard tarts, cinnamon.</p></div><span class="price">R55</span></div>
+        <div class="m-item"><div class="m-main"><h4>Molotov</h4><span class="tag veg">Veg</span><p>Portuguese meringue pudding, caramel.</p></div><span class="price">R58</span></div>
+        <div class="m-item"><div class="m-main"><h4>Chocolate Mousse</h4><span class="tag veg">Veg</span><p>House-made, dark chocolate.</p></div><span class="price">R52</span></div>
+        <div class="m-item"><div class="m-main"><h4>House Wine</h4><p>Red / white / rosé, by the glass or bottle.</p></div><span class="price">from R55</span></div>
+        <div class="m-item"><div class="m-main"><h4>Port &amp; Espresso</h4><p>The proper Portuguese finish.</p></div><span class="price">from R45</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="gallery" id="gallery">
+  <div class="wrap">
+    <span class="eyebrow" style="color:var(--terra)">The Room</span>
+    <h2>Old-world, and busy every night</h2>
+    <div class="g-grid">
+      <figure class="tall"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=800&q=80" alt="Restaurant interior" onerror="this.closest('figure').style.display='none'" /></figure>
+      <figure class="wide"><img src="https://images.unsplash.com/photo-1598103442097-8b74394b95c6?auto=format&fit=crop&w=1200&q=80" alt="Grilled chicken" onerror="this.closest('figure').style.display='none'" /></figure>
+      <figure><img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=700&q=80" alt="Prawns" onerror="this.closest('figure').style.display='none'" /></figure>
+      <figure><img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=700&q=80" alt="Skewers" onerror="this.closest('figure').style.display='none'" /></figure>
+      <figure class="wide"><img src="https://images.unsplash.com/photo-1466978913421-dad2ebd01d17?auto=format&fit=crop&w=1200&q=80" alt="Table setting" onerror="this.closest('figure').style.display='none'" /></figure>
+      <figure><img src="https://images.unsplash.com/photo-1470337458703-46ad1756a187?auto=format&fit=crop&w=700&q=80" alt="Wine" onerror="this.closest('figure').style.display='none'" /></figure>
+    </div>
+  </div>
+</section>
+<div class="azulejo"></div>
+
+<section class="reserve" id="reserve">
+  <div class="wrap">
+    <span class="eyebrow">Reservations</span>
+    <h2>Book a table</h2>
+    <div class="reserve-grid" style="margin-top:1rem">
+      <div>
+        <p class="lead">Shanna&rsquo;s fills up most nights &mdash; booking is strongly recommended. Send a request and we&rsquo;ll confirm by phone. Larger tables and functions, please call.</p>
+        <form class="book" id="bookForm" novalidate>
+          <div><label for="bn">Name</label><input id="bn" name="name" type="text" required /></div>
+          <div><label for="bp">Phone</label><input id="bp" name="phone" type="tel" required /></div>
+          <div class="full"><label for="be">Email</label><input id="be" name="email" type="email" /></div>
+          <div><label for="bd">Date</label><input id="bd" name="date" type="date" required /></div>
+          <div><label for="bt">Time</label><input id="bt" name="time" type="time" required /></div>
+          <div class="full"><label for="bg">Guests</label>
+            <select id="bg" name="guests"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select>
+          </div>
+          <div class="full"><label for="bnotes">Notes (occasion, dietary, seating)</label><textarea id="bnotes" name="notes"></textarea></div>
+          <div class="book-msg" id="bookMsg">Thanks &mdash; this is a demo form, so nothing was sent. On the live site this books straight into the restaurant&rsquo;s inbox.</div>
+          <button type="submit" class="btn btn-solid full" style="justify-content:center">Request Booking</button>
+        </form>
+      </div>
+      <div id="visit">
+        <div class="hours-card">
+          <h3>Opening Hours</h3>
+          <div class="hrow"><span>Monday &ndash; Saturday</span><span>18:00 &ndash; 21:30</span></div>
+          <div class="hrow closed"><span>Sunday</span><span>Closed</span></div>
+          <div class="contact-line">&#9742;&nbsp; <a href="tel:+27413674560">041 367 4560</a></div>
+          <div class="contact-line">&#128205;&nbsp; 220 Circular Drive, Lorraine, Port Elizabeth</div>
+          <div class="contact-line">&#127869;&nbsp; Dinner only &middot; booking recommended</div>
+          <div class="map-frame">
+            <iframe title="Map to Shanna's Portuguese Restaurant" loading="lazy" src="https://www.google.com/maps?q=Shanna%27s+Portuguese+Restaurant+220+Circular+Drive+Lorraine+Port+Elizabeth&output=embed"></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand"><span class="mark">S</span><span>Shanna&rsquo;s Portuguese</span></div>
+        <p style="font-size:.9rem;max-width:36ch">Traditional Portuguese cooking on Circular Drive, Lorraine &mdash; run by Shanna and Jorge since 1995.</p>
+      </div>
+      <div>
+        <h4>Visit</h4>
+        <div class="foot-list">
+          <span>220 Circular Drive, Lorraine, Port Elizabeth</span>
+          <a href="tel:+27413674560">041 367 4560</a>
+          <span>Mon&ndash;Sat, dinner from 18:00</span>
+        </div>
+      </div>
+      <div>
+        <h4>Follow</h4>
+        <div class="foot-list">
+          <a href="https://www.facebook.com/p/Shannas-Portuguese-Restaurant-100063754384045/">Facebook</a>
+          <a href="#reserve">Book a Table</a>
+          <a href="#menu">Menu</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>&copy; <span id="yr"></span> Shanna&rsquo;s Portuguese Restaurant. All rights reserved.</span>
+      <span>Website design by Justice Brown &nbsp;&middot;&nbsp; <a href="mailto:justceb02@gmail.com">justceb02@gmail.com</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  var nav=document.getElementById('nav');
+  addEventListener('scroll',function(){ nav.classList.toggle('scrolled', scrollY>40); });
+  var burger=document.getElementById('burger'), links=document.getElementById('links');
+  burger.addEventListener('click',function(){ links.classList.toggle('open'); });
+  links.addEventListener('click',function(e){ if(e.target.tagName==='A') links.classList.remove('open'); });
+  var tabs=document.getElementById('tabs');
+  tabs.addEventListener('click',function(e){
+    var b=e.target.closest('.tab'); if(!b) return;
+    tabs.querySelectorAll('.tab').forEach(function(t){t.classList.remove('active')});
+    b.classList.add('active');
+    var key=b.dataset.panel;
+    document.querySelectorAll('.menu-panel').forEach(function(p){ p.classList.toggle('active', p.dataset.panel===key); });
+  });
+  var navLinks=[].slice.call(document.querySelectorAll('nav.links a[href^="#"]'));
+  var spy=new IntersectionObserver(function(ents){
+    ents.forEach(function(en){ if(en.isIntersecting){ var id='#'+en.target.id; navLinks.forEach(function(a){ a.classList.toggle('active', a.getAttribute('href')===id); }); } });
+  },{rootMargin:'-45% 0px -50% 0px'});
+  ['story','signature','menu','gallery','reserve'].forEach(function(id){ var el=document.getElementById(id); if(el) spy.observe(el); });
+  var form=document.getElementById('bookForm'), msg=document.getElementById('bookMsg');
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(!form.checkValidity()){ form.reportValidity(); return; }
+    msg.classList.add('show');
+    form.querySelector('button[type=submit]').textContent='Booking Requested ✓';
+    msg.scrollIntoView({behavior:'smooth',block:'center'});
+  });
+  var rev=new IntersectionObserver(function(ents){
+    ents.forEach(function(en){ if(en.isIntersecting){ en.target.style.opacity=1; en.target.style.transform='none'; rev.unobserve(en.target); } });
+  },{threshold:.12});
+  var revEls=[].slice.call(document.querySelectorAll('section .wrap > *'));
+  revEls.forEach(function(el){ el.style.opacity=0; el.style.transform='translateY(18px)'; el.style.transition='opacity .7s ease, transform .7s ease'; rev.observe(el); });
+  setTimeout(function(){ revEls.forEach(function(el){ el.style.opacity=1; el.style.transform='none'; }); }, 1600);
+</script>
+</body>
+</html>
